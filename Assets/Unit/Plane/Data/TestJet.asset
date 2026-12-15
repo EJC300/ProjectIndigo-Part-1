@@ -21,7 +21,7 @@ MonoBehaviour:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: -90
+          time: -90.1049
           value: 1
           inSlope: 0
           outSlope: 0
@@ -30,10 +30,82 @@ MonoBehaviour:
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
+          time: -22.242596
+          value: 0.58743954
+          inSlope: -0.025964081
+          outSlope: -0.025964081
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 2.041246
+          value: 0.81241894
+          inSlope: -0.04453684
+          outSlope: -0.04453684
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 9.383659
+          value: 0.60581887
+          inSlope: -0.09228866
+          outSlope: -0.09228866
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 11.311846
+          value: 0.9546796
+          inSlope: 0.097946085
+          outSlope: 0.097946085
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
           time: 13
           value: 0.01
           inSlope: -1.4901657
           outSlope: -1.4901657
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 14.160529
+          value: -0.5647089
+          inSlope: -0.020590285
+          outSlope: -0.020590285
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 1
+        - serializedVersion: 3
+          time: 15.613741
+          value: -0.6891413
+          inSlope: 0.1645038
+          outSlope: 0.1645038
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 20.27038
+          value: -0.79073477
+          inSlope: -0.076796666
+          outSlope: -0.076796666
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 36.605362
+          value: 0.02208519
+          inSlope: -0.0028036507
+          outSlope: -0.0028036507
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
@@ -188,30 +260,30 @@ MonoBehaviour:
         - serializedVersion: 3
           time: 0
           value: 0
-          inSlope: 0.008333334
-          outSlope: 0.008333334
+          inSlope: 0.19691893
+          outSlope: 0.19691893
           tangentMode: 34
           weightedMode: 0
           inWeight: 0
           outWeight: 0.33333334
         - serializedVersion: 3
+          time: 5.078232
+          value: 1
+          inSlope: -0.012903295
+          outSlope: -0.012903295
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.08003917
+        - serializedVersion: 3
           time: 60
-          value: 0.5
+          value: 0.5031738
           inSlope: 0.00035288185
           outSlope: 0.00035288185
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.28386506
-        - serializedVersion: 3
-          time: 134
-          value: 1
-          inSlope: 0.006756757
-          outSlope: 0.006756757
-          tangentMode: 34
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -316,8 +388,8 @@ MonoBehaviour:
         m_RotationOrder: 4
       stallPitchDownSpeed: 25
       minStallSpeed: 0
-      efficiency: 0.25
-      AR: 25
+      efficiency: 0.8
+      wingArea: 400
       maxStallAngle: 0
       maxPitchAngle: 0
       minPitchAngle: 0

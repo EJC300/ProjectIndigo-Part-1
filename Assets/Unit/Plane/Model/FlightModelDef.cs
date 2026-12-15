@@ -14,7 +14,7 @@ namespace Aircraft
         public float stallPitchDownSpeed;
         public float minStallSpeed;
         public float efficiency;
-        public float AR;
+        public float wingArea;
 
         public float maxStallAngle;
         public float maxPitchAngle;

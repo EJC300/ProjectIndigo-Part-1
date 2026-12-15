@@ -37,11 +37,13 @@ namespace Aircraft
         }
         private float CL()
         {
-            return planeData.FlightModelDef.cl.Evaluate(AOA());
+            return planeData.FlightModelDef.cl.Evaluate(AOA()) * planeData.FlightModelDef.wingArea;
         }
         private void FixedUpdate()
         {
+            ApplyDragForce();
             ApplyLiftForce();
+            ApplyInducedDrag();
             ApplyTorque();
          
         }
@@ -49,18 +51,53 @@ namespace Aircraft
         {
 
         }
+        void ApplyInducedDrag()
+        {
+        
+            float liftCoeff = flightModel.CalculateLift(CL(), Vector3.Dot(transform.forward, rb.linearVelocity), 1.22f);
+            Vector3 liftForce = flightModel.CalculateLiftForce(liftCoeff, rb.linearVelocity, Vector3.forward);
+     
+
+        
+        }
        void ApplyLiftForce()
         {
            
-            float liftCoeff = -flightModel.CalculateLift(CL(), Vector3.Dot(transform.forward,rb.linearVelocity), 1.22f);
+            float liftCoeff = flightModel.CalculateLift(CL(), Vector3.Dot(transform.forward,rb.linearVelocity), 1.22f);
             Vector3 liftForce = flightModel.CalculateLiftForce(liftCoeff, rb.linearVelocity, Vector3.forward);
-          
-            rb.AddForce(liftForce,ForceMode.Impulse);
+            float inducedDragCoef = flightModel.CalculateInducedDrag(planeData.FlightModelDef.efficiency, planeData.FlightModelDef.wingArea);
+      
+            Debug.Log(inducedDragCoef);
+            Vector3 inducedDragForce = flightModel.CalculateInducedDragForce(inducedDragCoef, liftForce.normalized, flightVelocity().normalized);
+            rb.AddForce(liftForce + inducedDragForce);
         }
 
         void ApplyDragForce()
         {
-           
+            Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
+            float forwardSpeed = localVelocity.z;
+
+            float leftSpeed = localVelocity.x;
+            float verticalSpeed = localVelocity.y;
+
+            float dragForward= planeData.FlightModelDef.dragForward.Evaluate(forwardSpeed);
+            float dragleft = planeData.FlightModelDef.dragLeft.Evaluate(leftSpeed);
+            float dragVertical = planeData.FlightModelDef.dragUp.Evaluate(verticalSpeed);
+
+
+            Vector3 forwardVelocity = forwardSpeed * transform.forward;
+            Vector3 rightVelocity = leftSpeed * transform.right;
+            Vector3 upVelocity = verticalSpeed * transform.up;
+
+            Vector3 dragForwardForce = flightModel.CalculateDragForce(dragForward, forwardVelocity);
+            Vector3 dragRightForce = flightModel.CalculateDragForce(dragleft, rightVelocity);
+            Vector3 dragUpForce = flightModel.CalculateDragForce(dragVertical, upVelocity);
+
+            Vector3 dragTotalForce = Vector3.zero;
+            dragTotalForce = dragForwardForce + dragUpForce + dragRightForce;
+         
+           Debug.Log(-dragTotalForce);
+            rb.AddForce(-dragTotalForce);
         }
 
         void ApplyAngularDrag()

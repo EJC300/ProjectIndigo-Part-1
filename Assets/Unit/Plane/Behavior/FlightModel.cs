@@ -20,13 +20,15 @@ namespace Aircraft
 
         public Vector3 CalculateDragForce(float dragCoeff,Vector3 velocity)
         {
-            float speedSquared = velocity.sqrMagnitude;
-            return 0.5f * speedSquared  * dragCoeff * velocity.normalized;
+            float speedSquared = velocity.magnitude * velocity.magnitude;
+            Vector3 dragForce = 0.5f * speedSquared * dragCoeff * velocity.normalized;
+          
+            return dragForce;
         }
         //Drag Coeff is given by AOA curve
         public float CalculateInducedDrag(float efficiency,float AR)
         {
-            return q  / ( Mathf.PI *AR * efficiency);
+            return q / ( Mathf.PI *AR * efficiency);
         }
 
         public Vector3 CalculateInducedDragForce(float cid,Vector3 liftDirection,Vector3 flightDirection)

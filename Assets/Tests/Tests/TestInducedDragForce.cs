@@ -31,7 +31,7 @@ public class TestInducedDragForce
             
             float speedMPS = speedKmh / 3.6f;
             float liftCoeff = model.CalculateLift(cl, speedMPS, rho);
-            float inducedDragCoeff = model.CalculateInducedDrag(def.efficiency,def.AR);
+            float inducedDragCoeff = model.CalculateInducedDrag(def.efficiency,def.wingArea);
             Assert.AreNotEqual(Mathf.Infinity, inducedDragCoeff);
             Assert.AreNotEqual(Mathf.Epsilon, inducedDragCoeff);
             Vector3 liftDirection = model.CalculateLiftForce(liftCoeff, Vector3.forward * speedMPS, Vector3.right);
